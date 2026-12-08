@@ -1,21 +1,22 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PROJECT S // SUR-RON RACING TEAM</title>
+  <title>PROJECT S // CHROME TELEMETRY</title>
   <style>
-    /* 2000s Retro JDM / Project D Aesthetic */
+    /* 2000s Y2K Metallic Black & Silver Chrome Aesthetic */
     @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap');
 
     :root {
-      --bg-color: #070709;
-      --panel-bg: #111217;
-      --border-color: #ff2a2a;
-      --accent-yellow: #ffd000;
-      --accent-cyan: #00f0ff;
-      --text-main: #e2e8f0;
-      --text-dim: #718096;
+      --bg-dark: #090a0c;
+      --metal-dark: #14161a;
+      --metal-mid: #23272e;
+      --chrome-light: #f8fafc;
+      --chrome-mid: #cbd5e1;
+      --chrome-dark: #64748b;
+      --border-steel: #475569;
+      --ice-glow: rgba(226, 232, 240, 0.25);
     }
 
     * {
@@ -25,26 +26,27 @@
     }
 
     body {
-      background-color: var(--bg-color);
+      background-color: var(--bg-dark);
       background-image: 
-        linear-gradient(rgba(255, 42, 42, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 42, 42, 0.05) 1px, transparent 1px);
-      background-size: 25px 25px;
-      color: var(--text-main);
+        radial-gradient(circle at 50% 0%, #1e2229 0%, #07080a 75%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 24px 24px, 24px 24px;
+      color: #e2e8f0;
       font-family: 'Share Tech Mono', monospace;
       line-height: 1.5;
       padding: 15px;
     }
 
-    /* CRT Scanline Effect */
+    /* Subtle CRT Scanline */
     body::after {
       content: "";
       position: fixed;
       top: 0; left: 0; width: 100vw; height: 100vh;
       background: repeating-linear-gradient(
         0deg,
-        rgba(0, 0, 0, 0.15),
-        rgba(0, 0, 0, 0.15) 1px,
+        rgba(0, 0, 0, 0.18),
+        rgba(0, 0, 0, 0.18) 1px,
         transparent 1px,
         transparent 2px
       );
@@ -53,28 +55,28 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 950px;
       margin: 0 auto;
-      border: 2px solid var(--border-color);
-      background: rgba(10, 11, 15, 0.95);
-      box-shadow: 0 0 20px rgba(255, 42, 42, 0.3);
+      border: 2px solid #94a3b8;
+      background: linear-gradient(180deg, #16181d 0%, #0c0d10 100%);
+      box-shadow: 0 0 25px rgba(203, 213, 225, 0.15), inset 0 0 15px rgba(255, 255, 255, 0.05);
     }
 
-    /* Top Running Marquee (Classic 2000s style) */
+    /* Chrome Marquee Bar */
     .marquee-bar {
-      background: var(--border-color);
-      color: #000;
+      background: linear-gradient(90deg, #475569, #e2e8f0, #94a3b8, #f8fafc, #475569);
+      color: #090a0c;
       font-weight: bold;
       padding: 4px 10px;
       font-size: 13px;
       overflow: hidden;
       white-space: nowrap;
-      text-transform: uppercase;
+      border-bottom: 1px solid #fff;
     }
 
     .marquee-text {
       display: inline-block;
-      animation: scroll-left 18s linear infinite;
+      animation: scroll-left 20s linear infinite;
     }
 
     @keyframes scroll-left {
@@ -85,71 +87,75 @@
     /* Header Banner */
     header {
       padding: 25px 20px;
-      border-bottom: 2px solid var(--border-color);
+      border-bottom: 2px solid #64748b;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      background: linear-gradient(135deg, #160808 0%, #090a0f 100%);
+      gap: 15px;
+      background: linear-gradient(135deg, #1f232a 0%, #0d0e12 60%, #1a1d24 100%);
     }
 
+    /* Liquid Chrome Logo Text */
     .logo-box h1 {
       font-family: 'Orbitron', sans-serif;
-      font-size: 2.8rem;
+      font-size: 2.9rem;
       font-weight: 900;
       font-style: italic;
-      color: #fff;
-      text-shadow: 3px 3px 0px var(--border-color), -1px -1px 0px var(--accent-cyan);
-      letter-spacing: 2px;
-    }
-
-    .logo-box span {
-      color: var(--accent-yellow);
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 45%, #475569 50%, #f1f5f9 85%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.9));
+      letter-spacing: 3px;
     }
 
     .subtitle {
-      color: var(--accent-cyan);
-      font-size: 0.95rem;
+      color: #94a3b8;
+      font-size: 0.9rem;
       letter-spacing: 3px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .status-box {
-      border: 1px solid var(--accent-yellow);
-      padding: 8px 12px;
-      font-size: 0.85rem;
-      background: #000;
+      border: 1px solid #94a3b8;
+      padding: 8px 14px;
+      font-size: 0.82rem;
+      background: linear-gradient(180deg, #1c1f26 0%, #0b0c0e 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
       text-align: right;
     }
 
     .blink {
-      color: #00ff66;
-      animation: blinker 1s linear infinite;
+      color: #f8fafc;
+      text-shadow: 0 0 8px #ffffff;
+      animation: blinker 1.2s linear infinite;
     }
 
     @keyframes blinker {
-      50% { opacity: 0; }
+      50% { opacity: 0.2; }
     }
 
-    /* Navigation Tabs */
+    /* Metallic Navigation Buttons */
     nav {
       display: flex;
-      background: #14151c;
-      border-bottom: 2px solid var(--border-color);
+      flex-wrap: wrap;
+      background: #121418;
+      border-bottom: 2px solid #64748b;
     }
 
     nav button {
       flex: 1;
-      background: transparent;
+      min-width: 140px;
+      background: linear-gradient(180deg, #272b33 0%, #14161a 100%);
       border: none;
-      border-right: 1px solid #2d3142;
-      color: var(--text-main);
+      border-right: 1px solid #334155;
+      color: #cbd5e1;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 12px;
+      padding: 12px 8px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.15s;
       text-transform: uppercase;
     }
 
@@ -157,9 +163,15 @@
       border-right: none;
     }
 
-    nav button:hover, nav button.active {
-      background: var(--border-color);
-      color: #000;
+    nav button:hover {
+      background: linear-gradient(180deg, #475569 0%, #1e293b 100%);
+      color: #fff;
+    }
+
+    nav button.active {
+      background: linear-gradient(180deg, #f8fafc 0%, #94a3b8 50%, #cbd5e1 100%);
+      color: #090a0c;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.6);
     }
 
     /* Main Content Sections */
@@ -174,19 +186,22 @@
 
     .section-title {
       font-family: 'Orbitron', sans-serif;
-      color: var(--accent-yellow);
-      border-left: 5px solid var(--border-color);
-      padding-left: 10px;
+      color: #f1f5f9;
+      border-left: 5px solid #cbd5e1;
+      padding-left: 12px;
       margin-bottom: 20px;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
       text-transform: uppercase;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
     }
 
-    /* Home / Mission Brief */
+    /* Metallic Panels */
     .mission-box {
-      border: 1px dashed var(--text-dim);
-      padding: 15px;
-      background: var(--panel-bg);
+      border: 1px solid #475569;
+      padding: 16px;
+      background: linear-gradient(145deg, #181b20 0%, #0f1114 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
       margin-bottom: 20px;
     }
 
@@ -197,16 +212,20 @@
     }
 
     .stat-card {
-      border: 1px solid var(--border-color);
-      padding: 15px;
-      background: #000;
+      border: 1px solid #64748b;
+      padding: 16px;
+      background: linear-gradient(180deg, #1e2229 0%, #0c0d10 100%);
       text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
     }
 
     .stat-card .num {
       font-family: 'Orbitron', sans-serif;
-      font-size: 2rem;
-      color: var(--accent-cyan);
+      font-size: 2.1rem;
+      font-weight: 900;
+      background: linear-gradient(180deg, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     /* Riders Grid */
@@ -217,36 +236,38 @@
     }
 
     .rider-card {
-      border: 1px solid #333;
-      background: var(--panel-bg);
-      padding: 15px;
+      border: 1px solid #64748b;
+      background: linear-gradient(160deg, #1b1e24 0%, #0e1013 100%);
+      padding: 16px;
       position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.15);
     }
 
     .rider-card::before {
-      content: "DRIVER DATA";
+      content: "CHASSIS ID";
       position: absolute;
       top: -10px;
       right: 10px;
-      background: var(--border-color);
-      color: #000;
-      font-size: 11px;
+      background: linear-gradient(90deg, #cbd5e1, #ffffff);
+      color: #090a0c;
+      font-size: 10px;
       font-weight: bold;
-      padding: 1px 6px;
+      padding: 1px 7px;
+      border: 1px solid #475569;
     }
 
     .rider-name {
       font-family: 'Orbitron', sans-serif;
-      font-size: 1.2rem;
-      color: #fff;
-      margin-bottom: 5px;
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin-bottom: 4px;
     }
 
     .bike-model {
-      color: var(--accent-yellow);
-      font-size: 0.9rem;
+      color: #cbd5e1;
+      font-size: 0.88rem;
       margin-bottom: 12px;
-      border-bottom: 1px solid #2a2d3d;
+      border-bottom: 1px solid #334155;
       padding-bottom: 8px;
     }
 
@@ -260,81 +281,143 @@
     }
 
     .spec-label {
-      color: var(--text-dim);
+      color: #94a3b8;
     }
 
-    /* Skill Bars */
+    /* Chrome Skill Bars */
     .bar-group {
       margin-bottom: 8px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      color: #cbd5e1;
     }
 
     .bar-bg {
       width: 100%;
       height: 8px;
-      background: #000;
-      border: 1px solid #444;
-      margin-top: 2px;
+      background: #07080a;
+      border: 1px solid #475569;
+      margin-top: 3px;
     }
 
     .bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--border-color), var(--accent-yellow));
+      background: linear-gradient(90deg, #475569, #e2e8f0, #ffffff);
+      box-shadow: 0 0 6px rgba(255,255,255,0.4);
     }
 
     /* Courses Table */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     th, td {
-      border: 1px solid #333;
+      border: 1px solid #334155;
       padding: 10px;
       text-align: left;
     }
 
     th {
-      background: #1d1f29;
-      color: var(--accent-cyan);
+      background: linear-gradient(180deg, #272b33 0%, #16181d 100%);
+      color: #f8fafc;
       font-family: 'Orbitron', sans-serif;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
 
     .badge-cleared {
-      background: #00ff66;
-      color: #000;
-      padding: 2px 6px;
+      background: linear-gradient(180deg, #f8fafc, #94a3b8);
+      color: #090a0c;
+      padding: 2px 7px;
       font-weight: bold;
       font-size: 0.75rem;
     }
 
     .badge-target {
-      background: var(--border-color);
-      color: #fff;
-      padding: 2px 6px;
+      background: #1e293b;
+      border: 1px solid #94a3b8;
+      color: #f8fafc;
+      padding: 2px 7px;
       font-weight: bold;
       font-size: 0.75rem;
     }
 
+    /* Registration Form Styles */
+    .reg-form {
+      display: grid;
+      gap: 15px;
+      max-width: 550px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-size: 0.85rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px;
+      background: #090a0c;
+      border: 1px solid #64748b;
+      color: #ffffff;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #ffffff;
+      box-shadow: 0 0 8px rgba(255,255,255,0.3);
+    }
+
+    .chrome-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 48%, #64748b 52%, #e2e8f0 100%);
+      color: #090a0c;
+      border: 1px solid #ffffff;
+      padding: 12px 20px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 10px rgba(255,255,255,0.2);
+    }
+
+    .chrome-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .msg-alert {
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      background: #1e293b;
+      color: #ffffff;
+      display: none;
+    }
+
     /* Footer */
     footer {
-      border-top: 2px solid var(--border-color);
+      border-top: 2px solid #64748b;
       padding: 15px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
       font-size: 0.8rem;
-      color: var(--text-dim);
-      background: #050507;
+      color: #94a3b8;
+      background: #08090b;
     }
 
     .hit-counter {
       background: #000;
-      border: 1px solid #444;
-      padding: 3px 8px;
-      color: #00ff66;
+      border: 1px solid #64748b;
+      padding: 3px 10px;
+      color: #f8fafc;
       font-family: 'Orbitron', sans-serif;
       letter-spacing: 2px;
     }
@@ -343,22 +426,22 @@
 <body>
 
 <div class="container">
-  <!-- Top Scrolling Bar -->
+  <!-- Top Chrome Marquee -->
   <div class="marquee-bar">
     <div class="marquee-text">
-      /// WELCOME TO PROJECT S OFFICIAL TELEMETRY NETWORK /// ELECTRIC TORQUE &amp; STREET DOMINANCE /// ULAANBAATAR NIGHT RIDERS /// NO GAS, PURE VOLTAGE ///
+      /// PROJECT S CHROME NETWORK /// SUR-RON EXPEDITION &amp; NIGHT RUNNERS /// ULAANBAATAR SECTOR /// HIGH VOLTAGE TELEMETRY ///
     </div>
   </div>
 
   <!-- Header -->
   <header>
     <div class="logo-box">
-      <h1>PROJECT <span>S</span></h1>
-      <div class="subtitle">SUR-RON EXPEDITION TEAM // EST. 2026</div>
+      <h1>PROJECT S</h1>
+      <div class="subtitle">CHROME EDITION // EST. 2026</div>
     </div>
     <div class="status-box">
       <div>SYS_STATUS: <span class="blink">● ONLINE</span></div>
-      <div>VOLTAGE: 72V / HIGH-DISCHARGE</div>
+      <div>CHASSIS: GUNMETAL / CHROME</div>
       <div>REGION: UB-01 [MONGOLIA]</div>
     </div>
   </header>
@@ -368,93 +451,94 @@
     <button class="active" onclick="showTab('home', this)">01. MISSION</button>
     <button onclick="showTab('riders', this)">02. RIDERS</button>
     <button onclick="showTab('courses', this)">03. COURSES</button>
-    <button onclick="showTab('logs', this)">04. BATTLE LOGS</button>
+    <button onclick="showTab('logs', this)">04. LOGS</button>
+    <button onclick="showTab('join', this)">05. JOIN / REGISTER</button>
   </nav>
 
   <!-- TAB 1: HOME -->
   <div id="home" class="section active">
     <h2 class="section-title">// TEAM OVERVIEW</h2>
     <div class="mission-box">
-      <p style="margin-bottom: 10px; color: var(--accent-cyan);">[TRANSMISSION START]</p>
+      <p style="margin-bottom: 10px; color: #f8fafc;">[TRANSMISSION START]</p>
       <p>
-        <strong>PROJECT S</strong> бол хотын гудамж болон бартаат уулын замуудыг эзэгнэх зорилготой цахилгаан кросс (Sur-Ron) унаачдын нэгдэл юм. Бид хурд, техник болон тэнцвэрийн дээд хязгаарыг тогтоохоор нэгдсэн.
+        <strong>PROJECT S</strong> бол хотын шөнийн гудамж болон бартаат уулын замуудыг эзэгнэх зорилготой цахилгаан кросс (Sur-Ron) унаачдын нэгдэл юм. Бидэнтэй нэгдэхийг хүсвэл <strong>05. JOIN / REGISTER</strong> цэс рүү орж бүртгүүлээрэй.
       </p>
     </div>
 
     <div class="stats-row">
       <div class="stat-card">
-        <div class="num">03</div>
-        <div>ACTIVE RIDERS</div>
+        <div class="num" id="rider-count">03</div>
+        <div>REGISTERED RIDERS</div>
       </div>
       <div class="stat-card">
         <div class="num">115+</div>
         <div>TOP SPEED (KM/H)</div>
       </div>
       <div class="stat-card">
-        <div class="num">100%</div>
-        <div>ELECTRIC TORQUE</div>
+        <div class="num">72V</div>
+        <div>MAX VOLTAGE</div>
       </div>
     </div>
   </div>
 
-  <!-- TAB 2: RIDERS (Энд найзуудынхаа нэр, дугуйг өөрчилж бичнэ) -->
+  <!-- TAB 2: RIDERS -->
   <div id="riders" class="section">
     <h2 class="section-title">// REGISTERED RIDERS</h2>
-    <div class="riders-grid">
+    <div class="riders-grid" id="riders-list">
       
-      <!-- Rider 1 -->
+      <!-- Default Rider 1 -->
       <div class="rider-card">
         <div class="rider-name">RIDER 01 // ACE</div>
         <div class="bike-model">SUR-RON LIGHT BEE X (72V MOD)</div>
         <div class="spec-list">
-          <div><span class="spec-label">CONTROLLER:</span> Torp TC500</div>
+          <div><span class="spec-label">SETUP:</span> Torp TC500 / 72V</div>
           <div><span class="spec-label">SPECIALTY:</span> Downhill &amp; Street Drift</div>
-          <div><span class="spec-label">STATUS:</span> Team Leader</div>
+          <div><span class="spec-label">ROLE:</span> Team Leader</div>
         </div>
         <div class="bar-group">
-          <div>TOP SPEED (92%)</div>
-          <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+          <div>SPEED (94%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 94%;"></div></div>
         </div>
         <div class="bar-group">
-          <div>CORNERING (96%)</div>
+          <div>TECHNIQUE (96%)</div>
           <div class="bar-bg"><div class="bar-fill" style="width: 96%;"></div></div>
         </div>
       </div>
 
-      <!-- Rider 2 -->
+      <!-- Default Rider 2 -->
       <div class="rider-card">
         <div class="rider-name">RIDER 02 // GHOST</div>
         <div class="bike-model">SUR-RON ULTRA BEE</div>
         <div class="spec-list">
-          <div><span class="spec-label">CONTROLLER:</span> Stock Tuned / 12.5kW</div>
-          <div><span class="spec-label">SPECIALTY:</span> Off-road &amp; Hillclimb</div>
-          <div><span class="spec-label">STATUS:</span> Uphill Specialist</div>
+          <div><span class="spec-label">SETUP:</span> 12.5kW Off-Road Spec</div>
+          <div><span class="spec-label">SPECIALTY:</span> Hillclimb &amp; Dirt</div>
+          <div><span class="spec-label">ROLE:</span> Uphill Ace</div>
         </div>
         <div class="bar-group">
-          <div>TORQUE / POWER (98%)</div>
+          <div>TORQUE (98%)</div>
           <div class="bar-bg"><div class="bar-fill" style="width: 98%;"></div></div>
         </div>
         <div class="bar-group">
-          <div>STUNT / WHEELIE (88%)</div>
-          <div class="bar-bg"><div class="bar-fill" style="width: 88%;"></div></div>
+          <div>STUNT (89%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 89%;"></div></div>
         </div>
       </div>
 
-      <!-- Rider 3 -->
+      <!-- Default Rider 3 -->
       <div class="rider-card">
         <div class="rider-name">RIDER 03 // ZERO</div>
         <div class="bike-model">SUR-RON LIGHT BEE X</div>
         <div class="spec-list">
-          <div><span class="spec-label">CONTROLLER:</span> 60V Bypass + Supermoto Tires</div>
-          <div><span class="spec-label">SPECIALTY:</span> Urban Stunt &amp; Wheelie</div>
-          <div><span class="spec-label">STATUS:</span> Street Tactician</div>
+          <div><span class="spec-label">SETUP:</span> Supermoto Tires / Bypass</div>
+          <div><span class="spec-label">SPECIALTY:</span> Wheelie &amp; Urban</div>
+          <div><span class="spec-label">ROLE:</span> Street Tactician</div>
         </div>
         <div class="bar-group">
           <div>AGILITY (95%)</div>
           <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
         </div>
         <div class="bar-group">
-          <div>STUNT / WHEELIE (97%)</div>
+          <div>STUNT (97%)</div>
           <div class="bar-bg"><div class="bar-fill" style="width: 97%;"></div></div>
         </div>
       </div>
@@ -462,7 +546,7 @@
     </div>
   </div>
 
-  <!-- TAB 3: COURSES (Давхидаг замууд) -->
+  <!-- TAB 3: COURSES -->
   <div id="courses" class="section">
     <h2 class="section-title">// EXPEDITION COURSES</h2>
     <table>
@@ -512,35 +596,136 @@
   <div id="logs" class="section">
     <h2 class="section-title">// RECENT RIDE LOGS</h2>
     <div class="mission-box">
-      <p style="color: var(--accent-yellow);">[LOG #014 - NIGHT RUN]</p>
+      <p style="color: #ffffff;">[LOG #014 - CHROME NIGHT RUN]</p>
       <p>Шөнийн 01:30 цагт хотын төвөөс Зайсан чиглэлд бүрэн бүрэлдэхүүнээр гарсан. Батерей зарцуулалт хэвийн, дээд хурд 98 км/ц хүрсэн.</p>
     </div>
+  </div>
+
+  <!-- TAB 5: JOIN / REGISTER -->
+  <div id="join" class="section">
+    <h2 class="section-title">// RIDER REGISTRATION</h2>
     <div class="mission-box">
-      <p style="color: var(--accent-yellow);">[LOG #013 - UPGRADE]</p>
-      <p>Light Bee X дээр шинэ 72V батерей болон Torp контроллер суурилуулж туршилтын нислэг хийв.</p>
+      <p style="margin-bottom: 15px; color: #cbd5e1;">
+        Багт нэгдэх хүсэлтэй бол доорх мэдээллийг бөглөнө үү. Бүртгүүлсний дараа таны карт <strong>02. RIDERS</strong> хэсэгт шууд үүснэ.
+      </p>
+      
+      <form class="reg-form" onsubmit="registerRider(event)">
+        <div class="form-group">
+          <label>RIDER CALLSIGN (Нэр / Хоч):</label>
+          <input type="text" id="reg-name" placeholder="Жишээ: SHADOW" required>
+        </div>
+
+        <div class="form-group">
+          <label>BIKE MODEL (Унадаг загвар):</label>
+          <select id="reg-bike">
+            <option value="SUR-RON LIGHT BEE X">SUR-RON LIGHT BEE X</option>
+            <option value="SUR-RON ULTRA BEE">SUR-RON ULTRA BEE</option>
+            <option value="SUR-RON STORM BEE">SUR-RON STORM BEE</option>
+            <option value="SUR-RON HYPER BEE">SUR-RON HYPER BEE</option>
+            <option value="OTHER E-MOTO">OTHER E-MOTO</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>CONTROLLER / MODS (Тюнинг / Тоноглол):</label>
+          <input type="text" id="reg-setup" placeholder="Жишээ: Stock 60V / Torp TC500 / Supermoto" required>
+        </div>
+
+        <div class="form-group">
+          <label>SPECIALTY (Давуу тал):</label>
+          <input type="text" id="reg-spec" placeholder="Жишээ: Wheelie / Hillclimb / Night Street" required>
+        </div>
+
+        <div class="form-group">
+          <label>INSTAGRAM / CONTACT (Холбоо барих):</label>
+          <input type="text" id="reg-contact" placeholder="@instagram_id эсвэл утас" required>
+        </div>
+
+        <button type="submit" class="chrome-btn">[ REGISTER TO PROJECT S ]</button>
+      </form>
+
+      <div id="reg-success" class="msg-alert"></div>
     </div>
   </div>
 
   <!-- Footer -->
   <footer>
-    <div>© 2026 PROJECT S // ALL RIGHTS RESERVED</div>
-    <div>VISITORS: <span class="hit-counter">001337</span></div>
+    <div>© 2026 PROJECT S // CHROME EDITION</div>
+    <div>VISITORS: <span class="hit-counter">001482</span></div>
   </footer>
 </div>
 
 <script>
+  // Tab Switcher
   function showTab(tabId, btnElement) {
-    // Hide all sections
-    const sections = document.querySelectorAll('.section');
-    sections.forEach(sec => sec.classList.remove('active'));
-
-    // Remove active class from all buttons
-    const buttons = document.querySelectorAll('nav button');
-    buttons.forEach(btn => btn.classList.remove('active'));
-
-    // Show selected section and highlight button
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
     document.getElementById(tabId).classList.add('active');
     btnElement.classList.add('active');
+  }
+
+  // Load saved riders from browser storage
+  window.onload = function() {
+    const savedRiders = JSON.parse(localStorage.getItem('projectS_riders')) || [];
+    savedRiders.forEach(rider => addRiderCardToDOM(rider));
+    updateRiderCount();
+  };
+
+  // Register new rider
+  function registerRider(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('reg-name').value.toUpperCase();
+    const bike = document.getElementById('reg-bike').value;
+    const setup = document.getElementById('reg-setup').value;
+    const spec = document.getElementById('reg-spec').value;
+    const contact = document.getElementById('reg-contact').value;
+
+    const newRider = { name, bike, setup, spec, contact };
+
+    // Save to localStorage
+    const savedRiders = JSON.parse(localStorage.getItem('projectS_riders')) || [];
+    savedRiders.push(newRider);
+    localStorage.setItem('projectS_riders', JSON.stringify(savedRiders));
+
+    // Add to UI
+    addRiderCardToDOM(newRider);
+    updateRiderCount();
+
+    // Show confirmation
+    const alertBox = document.getElementById('reg-success');
+    alertBox.style.display = 'block';
+    alertBox.innerHTML = `<strong>[SUCCESS]</strong> ${name} бүртгэгдлээ! <strong>02. RIDERS</strong> цэс рүү орж картаа харна уу.`;
+
+    event.target.reset();
+  }
+
+  function addRiderCardToDOM(rider) {
+    const list = document.getElementById('riders-list');
+    const count = list.children.length + 1;
+    const numStr = count < 10 ? '0' + count : count;
+
+    const card = document.createElement('div');
+    card.className = 'rider-card';
+    card.innerHTML = `
+      <div class="rider-name">RIDER ${numStr} // ${rider.name}</div>
+      <div class="bike-model">${rider.bike}</div>
+      <div class="spec-list">
+        <div><span class="spec-label">SETUP:</span> ${rider.setup}</div>
+        <div><span class="spec-label">SPECIALTY:</span> ${rider.spec}</div>
+        <div><span class="spec-label">CONTACT:</span> ${rider.contact}</div>
+      </div>
+      <div class="bar-group">
+        <div>SYNC RATE (90%)</div>
+        <div class="bar-bg"><div class="bar-fill" style="width: 90%;"></div></div>
+      </div>
+    `;
+    list.appendChild(card);
+  }
+
+  function updateRiderCount() {
+    const total = document.getElementById('riders-list').children.length;
+    document.getElementById('rider-count').innerText = total < 10 ? '0' + total : total;
   }
 </script>
 
