@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT S // SUR-RON RACING TEAM</title>
+  <style>
+    /* 2000s Retro JDM / Project D Aesthetic */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap');
+
+    :root {
+      --bg-color: #070709;
+      --panel-bg: #111217;
+      --border-color: #ff2a2a;
+      --accent-yellow: #ffd000;
+      --accent-cyan: #00f0ff;
+      --text-main: #e2e8f0;
+      --text-dim: #718096;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image: 
+        linear-gradient(rgba(255, 42, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 42, 42, 0.05) 1px, transparent 1px);
+      background-size: 25px 25px;
+      color: var(--text-main);
+      font-family: 'Share Tech Mono', monospace;
+      line-height: 1.5;
+      padding: 15px;
+    }
+
+    /* CRT Scanline Effect */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+      );
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      border: 2px solid var(--border-color);
+      background: rgba(10, 11, 15, 0.95);
+      box-shadow: 0 0 20px rgba(255, 42, 42, 0.3);
+    }
+
+    /* Top Running Marquee (Classic 2000s style) */
+    .marquee-bar {
+      background: var(--border-color);
+      color: #000;
+      font-weight: bold;
+      padding: 4px 10px;
+      font-size: 13px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      animation: scroll-left 18s linear infinite;
+    }
+
+    @keyframes scroll-left {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Header Banner */
+    header {
+      padding: 25px 20px;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #160808 0%, #090a0f 100%);
+    }
+
+    .logo-box h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      font-style: italic;
+      color: #fff;
+      text-shadow: 3px 3px 0px var(--border-color), -1px -1px 0px var(--accent-cyan);
+      letter-spacing: 2px;
+    }
+
+    .logo-box span {
+      color: var(--accent-yellow);
+    }
+
+    .subtitle {
+      color: var(--accent-cyan);
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      margin-top: 4px;
+    }
+
+    .status-box {
+      border: 1px solid var(--accent-yellow);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      background: #000;
+      text-align: right;
+    }
+
+    .blink {
+      color: #00ff66;
+      animation: blinker 1s linear infinite;
+    }
+
+    @keyframes blinker {
+      50% { opacity: 0; }
+    }
+
+    /* Navigation Tabs */
+    nav {
+      display: flex;
+      background: #14151c;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    nav button {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-right: 1px solid #2d3142;
+      color: var(--text-main);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      text-transform: uppercase;
+    }
+
+    nav button:last-child {
+      border-right: none;
+    }
+
+    nav button:hover, nav button.active {
+      background: var(--border-color);
+      color: #000;
+    }
+
+    /* Main Content Sections */
+    .section {
+      display: none;
+      padding: 25px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      color: var(--accent-yellow);
+      border-left: 5px solid var(--border-color);
+      padding-left: 10px;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+      text-transform: uppercase;
+    }
+
+    /* Home / Mission Brief */
+    .mission-box {
+      border: 1px dashed var(--text-dim);
+      padding: 15px;
+      background: var(--panel-bg);
+      margin-bottom: 20px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border-color);
+      padding: 15px;
+      background: #000;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      color: var(--accent-cyan);
+    }
+
+    /* Riders Grid */
+    .riders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .rider-card {
+      border: 1px solid #333;
+      background: var(--panel-bg);
+      padding: 15px;
+      position: relative;
+    }
+
+    .rider-card::before {
+      content: "DRIVER DATA";
+      position: absolute;
+      top: -10px;
+      right: 10px;
+      background: var(--border-color);
+      color: #000;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 1px 6px;
+    }
+
+    .rider-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 5px;
+    }
+
+    .bike-model {
+      color: var(--accent-yellow);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #2a2d3d;
+      padding-bottom: 8px;
+    }
+
+    .spec-list {
+      font-size: 0.85rem;
+      margin-bottom: 15px;
+    }
+
+    .spec-list div {
+      margin-bottom: 4px;
+    }
+
+    .spec-label {
+      color: var(--text-dim);
+    }
+
+    /* Skill Bars */
+    .bar-group {
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #000;
+      border: 1px solid #444;
+      margin-top: 2px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--border-color), var(--accent-yellow));
+    }
+
+    /* Courses Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background: #1d1f29;
+      color: var(--accent-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.8rem;
+    }
+
+    .badge-cleared {
+      background: #00ff66;
+      color: #000;
+      padding: 2px 6px;
+      font-weight: bold;
+      font-size: 0.75rem;
+    }
+
+    .badge-target {
+      background: var(--border-color);
+      color: #fff;
+      padding: 2px 6px;
+      font-weight: bold;
+      font-size: 0.75rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 2px solid var(--border-color);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      background: #050507;
+    }
+
+    .hit-counter {
+      background: #000;
+      border: 1px solid #444;
+      padding: 3px 8px;
+      color: #00ff66;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Top Scrolling Bar -->
+  <div class="marquee-bar">
+    <div class="marquee-text">
+      /// WELCOME TO PROJECT S OFFICIAL TELEMETRY NETWORK /// ELECTRIC TORQUE &amp; STREET DOMINANCE /// ULAANBAATAR NIGHT RIDERS /// NO GAS, PURE VOLTAGE ///
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo-box">
+      <h1>PROJECT <span>S</span></h1>
+      <div class="subtitle">SUR-RON EXPEDITION TEAM // EST. 2026</div>
+    </div>
+    <div class="status-box">
+      <div>SYS_STATUS: <span class="blink">● ONLINE</span></div>
+      <div>VOLTAGE: 72V / HIGH-DISCHARGE</div>
+      <div>REGION: UB-01 [MONGOLIA]</div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <button class="active" onclick="showTab('home', this)">01. MISSION</button>
+    <button onclick="showTab('riders', this)">02. RIDERS</button>
+    <button onclick="showTab('courses', this)">03. COURSES</button>
+    <button onclick="showTab('logs', this)">04. BATTLE LOGS</button>
+  </nav>
+
+  <!-- TAB 1: HOME -->
+  <div id="home" class="section active">
+    <h2 class="section-title">// TEAM OVERVIEW</h2>
+    <div class="mission-box">
+      <p style="margin-bottom: 10px; color: var(--accent-cyan);">[TRANSMISSION START]</p>
+      <p>
+        <strong>PROJECT S</strong> бол хотын гудамж болон бартаат уулын замуудыг эзэгнэх зорилготой цахилгаан кросс (Sur-Ron) унаачдын нэгдэл юм. Бид хурд, техник болон тэнцвэрийн дээд хязгаарыг тогтоохоор нэгдсэн.
+      </p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="num">03</div>
+        <div>ACTIVE RIDERS</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">115+</div>
+        <div>TOP SPEED (KM/H)</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">100%</div>
+        <div>ELECTRIC TORQUE</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: RIDERS (Энд найзуудынхаа нэр, дугуйг өөрчилж бичнэ) -->
+  <div id="riders" class="section">
+    <h2 class="section-title">// REGISTERED RIDERS</h2>
+    <div class="riders-grid">
+      
+      <!-- Rider 1 -->
+      <div class="rider-card">
+        <div class="rider-name">RIDER 01 // ACE</div>
+        <div class="bike-model">SUR-RON LIGHT BEE X (72V MOD)</div>
+        <div class="spec-list">
+          <div><span class="spec-label">CONTROLLER:</span> Torp TC500</div>
+          <div><span class="spec-label">SPECIALTY:</span> Downhill &amp; Street Drift</div>
+          <div><span class="spec-label">STATUS:</span> Team Leader</div>
+        </div>
+        <div class="bar-group">
+          <div>TOP SPEED (92%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 92%;"></div></div>
+        </div>
+        <div class="bar-group">
+          <div>CORNERING (96%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 96%;"></div></div>
+        </div>
+      </div>
+
+      <!-- Rider 2 -->
+      <div class="rider-card">
+        <div class="rider-name">RIDER 02 // GHOST</div>
+        <div class="bike-model">SUR-RON ULTRA BEE</div>
+        <div class="spec-list">
+          <div><span class="spec-label">CONTROLLER:</span> Stock Tuned / 12.5kW</div>
+          <div><span class="spec-label">SPECIALTY:</span> Off-road &amp; Hillclimb</div>
+          <div><span class="spec-label">STATUS:</span> Uphill Specialist</div>
+        </div>
+        <div class="bar-group">
+          <div>TORQUE / POWER (98%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 98%;"></div></div>
+        </div>
+        <div class="bar-group">
+          <div>STUNT / WHEELIE (88%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 88%;"></div></div>
+        </div>
+      </div>
+
+      <!-- Rider 3 -->
+      <div class="rider-card">
+        <div class="rider-name">RIDER 03 // ZERO</div>
+        <div class="bike-model">SUR-RON LIGHT BEE X</div>
+        <div class="spec-list">
+          <div><span class="spec-label">CONTROLLER:</span> 60V Bypass + Supermoto Tires</div>
+          <div><span class="spec-label">SPECIALTY:</span> Urban Stunt &amp; Wheelie</div>
+          <div><span class="spec-label">STATUS:</span> Street Tactician</div>
+        </div>
+        <div class="bar-group">
+          <div>AGILITY (95%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 95%;"></div></div>
+        </div>
+        <div class="bar-group">
+          <div>STUNT / WHEELIE (97%)</div>
+          <div class="bar-bg"><div class="bar-fill" style="width: 97%;"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TAB 3: COURSES (Давхидаг замууд) -->
+  <div id="courses" class="section">
+    <h2 class="section-title">// EXPEDITION COURSES</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>STAGE</th>
+          <th>LOCATION / ROUTE</th>
+          <th>TERRAIN</th>
+          <th>RECORD</th>
+          <th>STATUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>STAGE 01</td>
+          <td>Bogd Khan Mountain Trail</td>
+          <td>Dirt / Uphill</td>
+          <td>04:12.88</td>
+          <td><span class="badge-cleared">CLEARED</span></td>
+        </tr>
+        <tr>
+          <td>STAGE 02</td>
+          <td>Zaisan Night Touge</td>
+          <td>Asphalt / Hairpins</td>
+          <td>02:45.10</td>
+          <td><span class="badge-cleared">CLEARED</span></td>
+        </tr>
+        <tr>
+          <td>STAGE 03</td>
+          <td>Tuul River Offroad Sector</td>
+          <td>Gravel / Sand</td>
+          <td>05:30.04</td>
+          <td><span class="badge-cleared">CLEARED</span></td>
+        </tr>
+        <tr>
+          <td>FINAL STAGE</td>
+          <td>Secret Peak Ridge</td>
+          <td>Extreme Rock</td>
+          <td>--:--.--</td>
+          <td><span class="badge-target">NEXT TARGET</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TAB 4: LOGS -->
+  <div id="logs" class="section">
+    <h2 class="section-title">// RECENT RIDE LOGS</h2>
+    <div class="mission-box">
+      <p style="color: var(--accent-yellow);">[LOG #014 - NIGHT RUN]</p>
+      <p>Шөнийн 01:30 цагт хотын төвөөс Зайсан чиглэлд бүрэн бүрэлдэхүүнээр гарсан. Батерей зарцуулалт хэвийн, дээд хурд 98 км/ц хүрсэн.</p>
+    </div>
+    <div class="mission-box">
+      <p style="color: var(--accent-yellow);">[LOG #013 - UPGRADE]</p>
+      <p>Light Bee X дээр шинэ 72V батерей болон Torp контроллер суурилуулж туршилтын нислэг хийв.</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div>© 2026 PROJECT S // ALL RIGHTS RESERVED</div>
+    <div>VISITORS: <span class="hit-counter">001337</span></div>
+  </footer>
+</div>
+
+<script>
+  function showTab(tabId, btnElement) {
+    // Hide all sections
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(sec => sec.classList.remove('active'));
+
+    // Remove active class from all buttons
+    const buttons = document.querySelectorAll('nav button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+
+    // Show selected section and highlight button
+    document.getElementById(tabId).classList.add('active');
+    btnElement.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
